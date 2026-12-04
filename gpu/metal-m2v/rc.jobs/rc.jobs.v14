@@ -1,0 +1,14 @@
+# Commands run by the launchd job com.redwood.demo (see com.redwood.demo.plist).
+/redwood/bin/hello_dyn started by launchd
+/redwood/bin/svc_test
+/redwood/bin/surf_test
+/bin/ps -A
+/redwood/bin/mg_test
+# the processors: how many, and -- once the system has settled -- whether they work at the same time
+/redwood/bin/cpu_test
+/redwood/bin/cpu_test 240 &
+
+# the GPU over Vulkan: does Turnip make a device of this phone (no work submitted)
+/redwood/bin/vk_probe
+# one real submit: clear a 64x64 image and read it back (waits 20 s so the boot finishes first)
+/redwood/bin/vk_submit

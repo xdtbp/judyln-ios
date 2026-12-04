@@ -1,0 +1,51 @@
+## @file
+#  judyln SD 自检 —— **DXE 驱动**版本。
+#
+#  和 SdProbe.inf 用同一份源码，区别只在于模块类型：
+#  UEFI_APPLICATION 要靠 Shell 或启动菜单拉起来，而这台机器 OTG 不可用、
+#  进不了 Shell、SimpleInit 也不执行卷内的应用。做成 DXE_DRIVER 后
+#  由 DxeCore 在开机过程中自动 dispatch，结果直接打屏，不依赖任何交互。
+#
+#  Copyright (c) 2026, judyln port. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SdProbeDxe
+  FILE_GUID                      = 8d3f2a17-6b94-4c05-a1e8-52d7c90b4f36
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = SdProbeEntry
+
+[Sources]
+  SdhciMmc.h
+  SdhciMmcHw.c
+  SdhciMmcProbe.c
+  SdProbe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  DxeServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+
+[BuildOptions]
+  GCC:*_*_*_CC_FLAGS = -DSDPROBE_AUTORUN
+
+#
+# 等 graphics output 就绪再执行：没有 GOP 就没法刷屏报告，
+# 用 TRUE 会让它在 SimpleFbDxe 之前跑，那时候什么都看不到。
+#
+[Depex]
+  gEfiGraphicsOutputProtocolGuid

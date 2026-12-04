@@ -1,0 +1,108 @@
+# judyln (LG G7 ThinQ) 板级参数
+# 全部取自 boot-judyln.img 尾部追加的 FDT（72 项，2026-10-30 实测），不是抄来的。
+# 标 "需实测" 的项，说明设备树声明与机型规格不一致，以实机为准。
+
+[board]
+name        = "judyln_lao"
+vendor      = "LG Electronics"
+soc         = "sdm845"
+soc_rev     = "V2.1"
+model       = "Qualcomm Technologies, Inc. SDM845 V2.1 - LG Electronics, judyln_lao rev_1.0"
+compatible  = ["qcom,sdm845-mtp", "qcom,sdm845", "qcom,mtp"]
+
+[display]
+panel_name      = "SW49408"          # 另有 SW49409 变体
+mode            = "cmd"
+compression     = "dsc"
+width           = 1440
+height          = 2880               # 需实测: 机身标称 3120，DTB 只声明 2880
+framerate       = 60
+h_front_porch   = 168
+h_back_porch    = 88
+h_pulse_width   = 16
+v_front_porch   = 9
+v_back_porch    = 0
+v_pulse_width   = 1
+# 第二组模式（1440x2160）: hfp=hbp=188, vbp=vfp=728, vpw=4
+
+[mdp]
+mdss_base       = 0x0AE00000
+mdss_len        = 0x081D40
+dsi_pll         = [0x0AE94A00, 0x0AE96A00]
+vbif_base       = 0x0AEB0000
+dvfm_base       = 0x0AEAC000
+
+[touch.primary]
+compatible      = "synaptics,s3707"
+bus             = "i2c"
+controller_base = 0x0A98000            # QUP SE14
+i2c_address     = 0x20
+note            = "与 polaris(S3330) 同一条 SE14、同一从地址；polaris 的 GPIO33/34 bit-bang、GPIO99 reset、SE14 时钟偏移可整体复用，只换 RMI4 的 FDT/F12 帧格式"
+
+[touch.alternate]
+bus             = "spi"
+controller_base = 0x0894000
+compatible      = ["lge,sw49408", "lge,sw49409", "lge,sw49410"]
+note            = "同机型不同 SKU 的另一套触控，上机前先用 Shell 的 dh -p 确认实际挂的是哪一套"
+
+[storage]
+ufshc_base      = 0x1D84000
+ufshc_len       = 0x2500
+ufsphy_base     = 0x1D87000
+ufsphy_compat   = "qcom,ufs-phy-qmp-v3"
+ice_base        = 0x1D90000
+
+[sdcard]
+# microSD (SDCC2)。DTB 节点 /soc/sdhci@8804000 全部属性实测。
+# 现状: UEFI 固件没有 SD/MMC 主机控制器驱动 -> 插卡也读不到, 详见 sdcard-driver.md
+controller_base = 0x08804000
+controller_len  = 0x1000
+compatible      = "qcom,sdhci-msm-v5"     # SDHCI 5.0 兼容
+bus_width       = 4
+irq_main        = 204                     # GIC SPI 0xcc
+irq_wakeup      = 222                     # GIC SPI 0xde
+clk_rates       = [400000, 20000000, 25000000, 50000000, 100000000, 201600000]
+vcc_supply      = "pm8998_l21"            # 2.95 V
+vccq_supply     = "pm8998_l13"            # 1.8 V / 2.96 V 双档
+vcc_uv          = 2950000
+vccq_uv         = [1800000, 2960000]      # 双档 = 支持 UHS-I
+cd_gpio         = 126                     # TLMM GPIO126, ACTIVE_LOW, pull-up（LG dtsi 里叫 sd_card_det_n）
+cd_active_low   = true
+gcc_clock_ids   = [0x70, 0x71]            # SDCC2_APPS_CLK, SDCC2_AHB_CLK
+sdc_pins        = "sdc2_clk / sdc2_cmd / sdc2_data 是 TLMM 专用 pad，不是 GPIO（只支持 bias 与 drive-strength，无 mux）。第一版不配，依赖 ABL 默认态"
+pin_drive_ma    = { clk = 16, cmd = 10, data = 10 }   # 若需补配时用这组值
+note            = "stage0 先用 Shell 的 dmem 0x08804000 0x100 探测; 判读表见 sdcard-driver.md"
+
+[memory]
+# DTB 声明值，与实机容量不符，必须用 UEFI Shell 的 memmap 实测覆盖
+declared_banks  = [
+  { base = 0x0000000080000000, size = 0x0000000080000000 },
+  { base = 0x0000000100000000, size = 0x00000000FC8A0000 },
+]
+effective       = "TBD"                 # 待填实测值
+
+[reserved_memory]
+hyp      = { base = 0x85700000, size = 0x00600000 }
+xbl      = { base = 0x85E00000, size = 0x00100000 }
+removed  = { base = 0x85FC0000, size = 0x02F40000 }
+qseecom  = { base = 0xB2000000, size = 0x01800000 }
+camera   = { base = 0x8BF00000, size = 0x00500000 }
+ips_fw   = { base = 0x8C400000, size = 0x00010000 }
+
+[uart]
+# 调试串口。依据: 内层固件 AcpiTables 里的 DBG2 表, 设备 \_SB.UARD, GAS 基址 0x00A84000,
+# 16 KiB 窗口, 32 位寄存器; DSDT 里同一地址是 Memory32Fixed(0xA84000, 0x4000)。
+# (旧版本写的 0x00A90000 是字节巧合, 已废弃)
+controller_base = 0x00A84000
+baud            = 115200
+format          = "8N1"
+level           = "1.8V"
+tx_fifo_offset  = 0x70
+note            = "物理上已引到 USB-C 的 SBU1/SBU2, 免拆机; 见 uart/UART.md"
+
+[partition]
+layout          = "A/B"
+boot_slot_a     = "boot_a"
+boot_slot_b     = "boot_b"
+recovery        = "fastboot --set-active=b"
+note            = "boot 分区远大于 6.2 MB, 注入驱动后仍有大量余量"

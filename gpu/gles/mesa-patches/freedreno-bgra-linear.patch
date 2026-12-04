@@ -1,0 +1,30 @@
+--- a/src/gallium/drivers/freedreno/a6xx/fd6_blitter.cc
++++ b/src/gallium/drivers/freedreno/a6xx/fd6_blitter.cc
+@@ -1498,6 +1498,28 @@
+    /* basically just has to be a format we can blit, so uploads/downloads
+     * via linear staging buffer works:
+     */
++
++   /*
++    * BGRA render targets must stay linear. The A6xx CCU ignores the
++    * color_swap field and always resolves tiled GMEM tiles as WZYX (R<->B
++    * swapped) -- see fd6_pipe2swap() in fdl/fd6_format_table.c. That is
++    * correct for the (default) RGBA formats but wrong for the blue-first
++    * BGRA family, whose real swap is WXYZ. Tiling a B8G8R8A8 attachment
++    * therefore swaps R and B on every GMEM resolve, which shows up as the
++    * classic "BGRA + GMEM" channel corruption. Linear keeps the correct
++    * WXYZ swap (and matches what iOS CoreAnimation renders into, since CA
++    * uses BGRA framebuffers).
++    */
++   switch (pfmt) {
++   case PIPE_FORMAT_B8G8R8A8_UNORM:
++   case PIPE_FORMAT_B8G8R8X8_UNORM:
++   case PIPE_FORMAT_B8G8R8A8_SRGB:
++   case PIPE_FORMAT_B8G8R8X8_SRGB:
++      return TILE6_LINEAR;
++   default:
++      break;
++   }
++
+    if (ok_format(pfmt))
+       return TILE6_3;

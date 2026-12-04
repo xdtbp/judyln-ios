@@ -1,0 +1,37 @@
+## @file
+#  JudylnStage：把 U 盘上的 payload.bin 搬到 0xF0000000，再启动 loader.efi。
+#
+#  Copyright (c) 2026, judyln port. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = JudylnStage
+  FILE_GUID                      = 7f2c1a94-3d68-4b07-a1e5-8c9f0d6b2e41
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = JudylnStageEntry
+
+[Sources]
+  JudylnStage.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DevicePathLib
+  PrintLib
+  DebugLib
+
+[Depex]
+  TRUE

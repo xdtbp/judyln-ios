@@ -1,0 +1,43 @@
+## @file
+#  JudylnProbe：从 U 盘直接运行的探测程序（放到 U 盘根目录改名 judyln-run.efi）。
+#
+#  产物：probe.txt / gpt.txt / pci.txt
+#
+#  Copyright (c) 2026, judyln port. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = JudylnProbe
+  FILE_GUID                      = b4d1c2e7-8a3f-4c95-9f22-1d6e5a0b7c34
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = JudylnProbeEntry
+
+[Sources]
+  JudylnProbe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiPciIoProtocolGuid
+
+[Guids]
+  gEfiFileInfoGuid
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  PrintLib
+  DebugLib
+
+[Depex]
+  TRUE

@@ -1,0 +1,36 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{c,h,m,mm,cpp,cc}]
+indent_style = tab
+indent_size = 4
+
+[*.{py,sh}]
+indent_style = space
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
+indent_size = 2
+
+[*.{json,yaml,yml,plist,xml}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[*.efi]
+insert_final_newline = false
+trim_trailing_whitespace = false
+
+# 约定：
+# - 内核 C 沿用 XNU 风格（tab 缩进、K&R 大括号），不要整树重排。
+# - 新增代码用 ASCII 直引号；中文只出现在注释与文档。
+# - 实验记录 docs/gpu-fix-plan.md 是历史证据，保留原始措辞，不做风格化改写。

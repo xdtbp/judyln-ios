@@ -1,0 +1,24 @@
+把编译好的 EFI 载荷命名为 BOOTAA64.EFI 放在本目录。
+
+SimpleInitMain 会扫描所有 FAT 卷的这个路径：
+    \EFI\BOOT\BOOTAA64.EFI
+找到后会在开机菜单里列出来。
+
+怎么操作菜单：
+  - judyln 的实体按键在这个固件下大概率没映射好（Renegade 矩阵标 Buttons=N）；
+  - 插一个 USB 键盘，方向键选择、回车确认（固件带 UsbKbDxe / UsbMouseDxe）；
+  - 完全不操作也不会卡死，菜单有 "Auto boot in %d seconds" 倒计时。
+
+注意：直插手机里的 SD 卡读不到 —— 固件没有 SD/MMC 控制器驱动。
+      用 U 盘，或 microSD + USB 读卡器。详见 ../../storage.md。
+
+可以放的东西：
+  - 你自己写的 XNU 加载器（xnuloader 移植版）
+  - 一个用于抓日志的小 app
+  - 标准的 Shell.efi（若想绕过内置 Shell）
+
+注意：
+  1. 必须是 PE32+ AArch64 EFI 应用（MZ 开头，machine = 0xAA64）；
+  2. 文件名不区分大小写，但目录必须是 \EFI\BOOT\；
+  3. 如果是 DXE 驱动（不是 .efi 应用），不要放这里，应该用
+     tools/jbootimg.py inject 注入到 boot 镜像里。

@@ -1,0 +1,48 @@
+## @file
+#  judyln 开机自动诊断落盘（零交互 DXE 驱动）。
+#
+#  为什么需要它：G7 的实体按键在固件里没映射，Shell 进不去也打不了字，
+#  但 USB OTG 通。这个驱动在 ReadyToBoot 时自动把 memmap.txt 等写到
+#  带 judyln.tag 的 U 盘根目录，完全不需要键盘。
+#
+#  Copyright (c) 2026, judyln port. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AutoDumpDxe
+  FILE_GUID                      = 3c7a91e4-58d2-4f06-8b31-6e0d2a47c95b
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AutoDumpDxeEntry
+
+[Sources]
+  AutoDumpDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+
+[Guids]
+  gEfiFileInfoGuid
+  gEfiFileSystemInfoGuid
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  PrintLib
+  DebugLib
+
+#
+# 依赖为空：早 dispatch 没关系，入口只登记一个 ReadyToBoot 事件就返回，
+# 真正的落盘发生在 ReadyToBoot（那时 USB/FAT 栈都已就绪）。
+#
+[Depex]
+  TRUE

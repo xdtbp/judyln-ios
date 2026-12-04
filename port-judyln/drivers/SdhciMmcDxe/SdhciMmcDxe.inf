@@ -1,0 +1,55 @@
+## @file
+#  judyln (LG G7 ThinQ) SD 卡主机控制器驱动
+#
+#  产出 EFI_MMC_HOST_PROTOCOL，由 EmbeddedPkg/Universal/MmcDxe 消费。
+#  因此固件里必须同时存在 MmcDxe，否则本驱动装好协议也没有人用。
+#
+#  Copyright (c) 2026, judyln port. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SdhciMmcDxe
+  FILE_GUID                      = 4a1b7c31-2e51-4b0a-9c2d-610f3a88b571
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = SdhciMmcDxeEntry
+
+[Sources]
+  SdhciMmc.h
+  SdhciMmcHw.c
+  SdhciMmcProbe.c
+  SdhciMmcDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  DxeServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+
+#
+# 现在不再产生 gEmbeddedMmcHostProtocolGuid —— 那条路要挂 MmcDxe，
+# 而它的 Start 会把错误吞掉、BlockIo 建不出来也返回成功，没法调试。
+# 改成识别完直接自建 BlockIo，少一个模块、少一层 DriverBinding。
+#
+[Protocols]
+  gEfiBlockIoProtocolGuid             ## PRODUCES
+  gEfiDevicePathProtocolGuid          ## PRODUCES
+  gEfiGraphicsOutputProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+
+#
+# 等图形输出就绪：驱动要在屏幕上刷色报告结果，而 SimpleInit 会把
+# DXE 阶段的文字全盖掉，只有 framebuffer 上的颜色能留下来。
+#
+[Depex]
+  gEfiGraphicsOutputProtocolGuid

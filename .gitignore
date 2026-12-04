@@ -1,0 +1,74 @@
+# ============================================================
+# 本仓库刻意不含任何二进制、产物、生成物。
+# 注意：这里**只**用不会误伤源码目录的写法。
+# 例如不能写 `build/`，因为 port-judyln/build/ 与 gpu/metal-m2v/build/ 是真实源码目录。
+# ============================================================
+
+# ---- payload / 镜像 / 固件 / dump ----
+*.bin
+*.apfs
+*.efi
+*.img
+*.ipsw
+*.dmg
+*.iso
+*.macho
+*.dSYM/
+*.air
+
+# 例外：这两个是纯文本的 job 描述，只是名字里带了扩展名
+!userland/rc.jobs.apfs
+!userland/rc.jobs.air
+!userland/rc.jobs.air2
+!userland/rc.jobs.airdiscard
+!userland/rc.jobs.airkernels
+!userland/rc.jobs.airlib
+!userland/rc.jobs.airtex
+
+# ---- 编译产物 ----
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.pdb
+*.lib
+*.kext/
+*.dis
+*.syms
+*.unstripped
+
+# XNU 的构建目录叫 BUILD，但它只可能出现在 xnu-src/ 里，而 xnu-src/ 整棵都不收录。
+# 这里**不能**写 `BUILD/`：Windows 上 git 默认 case-insensitive，会连
+# port-judyln/build/ 与 gpu/metal-m2v/build/ 这两份真实源码目录一起忽略掉。
+# 用户态构建输出
+userland/obj/
+userland/var/
+
+# ---- 明确不收录的上游大树（见 NOTICE.md）----
+xnu-src/
+xnu-deps/
+prebuilt/
+
+# ---- 日志 ----
+klog*.txt
+klog-full.txt
+*.log
+
+# ---- 编辑器 / 系统垃圾 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- 刻意不提交的历史备份（近重复文件）----
+*.before-*

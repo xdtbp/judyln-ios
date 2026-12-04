@@ -1,0 +1,36 @@
+## @file
+#  judyln SD 自检工具（UEFI Application）
+#
+#  从 U 盘或固件卷里直接跑，打印 SDHCI 寄存器 + 完整 SD 初始化流程。
+#  不依赖 MmcDxe，也不写任何分区 —— 这是最安全的验证入口。
+#
+#  Copyright (c) 2026, judyln port. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SdProbe
+  FILE_GUID                      = 4a1b7c32-2e51-4b0a-9c2d-610f3a88b571
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = SdProbeEntry
+
+[Sources]
+  SdhciMmc.h
+  SdhciMmcHw.c
+  SdhciMmcProbe.c
+  SdProbe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  DxeServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib

@@ -1,0 +1,23 @@
+## @file
+#  空壳 UEFI 应用，用于判断"注入的应用会不会被固件自动执行"。
+#
+#  Copyright (c) 2026, judyln port. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = JudylnHello
+  FILE_GUID                      = 6f2a1c94-3d58-4b07-9e21-74c0ab8d5e13
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  JudylnHello.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib

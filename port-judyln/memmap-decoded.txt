@@ -1,0 +1,57 @@
+# judyln UEFI memory map (decoded from memmap.txt, 2026-10-31)
+# 原始文件只有 start/end/pages/attributes 四列（Type 列因 PrintLib 上限丢失）
+# Start        End          Pages      Size(MB)  Attributes
+0x00080000000  0x00081abffff      6848      26.75  0xf
+0x00081ac0000  0x000856fffff     15424      60.25  0xf
+0x00085d00000  0x00085f0ffff       528       2.06  0xf
+0x00085f10000  0x00085fbffff       176       0.69  0xf
+0x00085fe0000  0x00085ffffff        32       0.12  0xf
+0x00086000000  0x000861fffff       512       2.00  0x1 UC
+0x0008b500000  0x00097bfffff     50944     199.00  0xf
+0x00097c00000  0x0009d32ffff     22320      87.19  0xf
+0x0009d400000  0x0009f7fffff      9216      36.00  0x4 WT
+0x0009f800000  0x0009f9fffff       512       2.00  0xf
+0x0009fa00000  0x0009fbfffff       512       2.00  0xf
+0x0009fc00000  0x0009ffcffff       976       3.81  0xf
+0x0009ffd0000  0x0009fffffff        48       0.19  0x800000000000000f RUNTIME
+0x000a0000000  0x000fff5ffff    393056    1535.38  0xf
+0x000fff60000  0x000fff7ffff        32       0.12  0x800000000000000f RUNTIME
+0x000fff80000  0x000fff85fff         6       0.02  0xf
+0x000fff86000  0x000ffffffff       122       0.48  0xf
+0x00100000000  0x0013cb30fff    248625     971.19  0xf
+0x0013cb31000  0x0013cb68fff        56       0.22  0xf
+0x0013cb69000  0x0013fffffff     13463      52.59  0xf
+0x00140000000  0x00178287fff    230024     898.53  0xf
+0x00178288000  0x001782e3fff        92       0.36  0xf
+0x001782e4000  0x001782fffff        28       0.11  0xf
+0x00178300000  0x0017831ffff        32       0.12  0x800000000000000f RUNTIME
+0x00178320000  0x00178327fff         8       0.03  0xf
+0x00178328000  0x0017832ffff         8       0.03  0xf
+0x00178330000  0x0017836ffff        64       0.25  0xf
+0x00178370000  0x00178376fff         7       0.03  0xf
+0x00178377000  0x0017898ffff      1561       6.10  0xf
+0x00178990000  0x0017899ffff        16       0.06  0xf
+0x001789a0000  0x00178b4ffff       432       1.69  0xf
+0x00178b50000  0x00178b8ffff        64       0.25  0x800000000000000f RUNTIME
+0x00178b90000  0x00178bdffff        80       0.31  0x800000000000000f RUNTIME
+0x00178be0000  0x00178c6ffff       144       0.56  0x800000000000000f RUNTIME
+0x00178c70000  0x00178d7ffff       272       1.06  0x800000000000000f RUNTIME
+0x00178d80000  0x00178e3ffff       192       0.75  0x800000000000000f RUNTIME
+0x00178e40000  0x00178e40fff         1       0.00  0xf
+0x00178e41000  0x00178e7ffff        63       0.25  0xf
+0x00178e80000  0x00178ebffff        64       0.25  0x800000000000000f RUNTIME
+0x00178ec0000  0x00178f0ffff        80       0.31  0x800000000000000f RUNTIME
+0x00178f10000  0x00178f5ffff        80       0.31  0x800000000000000f RUNTIME
+0x00178f60000  0x00178f6bfff        12       0.05  0xf
+0x00178f6c000  0x00179044fff       217       0.85  0xf
+0x00179045000  0x00179caffff      3179      12.42  0xf
+0x00179cb0000  0x00179f95fff       742       2.90  0xf
+0x00179f96000  0x0017b068fff      4307      16.82  0xf
+0x0017b069000  0x0017b070fff         8       0.03  0xf
+0x0017b071000  0x0017dd9ffff     11567      45.18  0xf
+0x0017dda0000  0x0017dda1fff         2       0.01  0xf
+0x0017dda2000  0x0017df2ffff       398       1.55  0xf
+0x0017df30000  0x0017df4ffff        32       0.12  0xf
+0x0017df50000  0x0017df7ffff        48       0.19  0x800000000000000f RUNTIME
+0x0017df80000  0x0017df9efff        31       0.12  0xf
+0x0017df9f000  0x0017df9ffff         1       0.00  0xf
